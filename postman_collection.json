@@ -53,7 +53,7 @@
       }
     },
     {
-      "name": "Update User",
+      "name": "Update User (PUT)",
       "request": {
         "method": "PUT",
         "header": [
@@ -67,6 +67,31 @@
           "raw": "{\n  \"name\": \"Alice Smith\",\n  \"email\": \"alice@example.com\",\n  \"age\": 25\n}"
         },
         "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "Partially Update User (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 26\n}"
+        },
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "Search & Paginate Users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/users?search=alice&page=1&limit=10"
       }
     },
     {

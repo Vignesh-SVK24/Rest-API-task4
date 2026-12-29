@@ -11,8 +11,14 @@ task-4-user-api/
 ├── server.js                      # Starts the HTTP server on PORT (default 3000)
 ├── package.json
 ├── .gitignore
+├── .env.example                   # Template environment variables for MySQL
 ├── postman_collection.json        # Ready-to-import Postman requests
 ├── README.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Runs npm test automatically on push/PR
+├── sql/
+│   └── schema.sql                 # Starter MySQL database & users table schema
 ├── src/
 │   ├── app.js                     # Configures Express app, routes, and error handlers
 │   ├── routes/
@@ -56,10 +62,11 @@ The server runs at `http://localhost:3000` (or the value of `process.env.PORT`).
 | Method | Endpoint | Description | Success Status |
 | --- | --- | --- | --- |
 | `GET` | `/` | Health check | `200 OK` |
-| `GET` | `/api/users` | Get all users | `200 OK` |
+| `GET` | `/api/users` | Get all users (supports optional `?search=&page=&limit=`) | `200 OK` |
 | `GET` | `/api/users/:id` | Get a single user by ID | `200 OK` |
 | `POST` | `/api/users` | Create a new user | `201 Created` |
-| `PUT` | `/api/users/:id` | Update an existing user | `200 OK` |
+| `PUT` | `/api/users/:id` | Replace all fields of an existing user | `200 OK` |
+| `PATCH` | `/api/users/:id` | Partially update one or more fields of a user | `200 OK` |
 | `DELETE` | `/api/users/:id` | Delete a user | `200 OK` |
 
 ### Validation Rules
@@ -116,9 +123,10 @@ The server runs at `http://localhost:3000` (or the value of `process.env.PORT`).
 ## Ready for MySQL Later
 
 Controllers call `async` methods in `src/data/userData.js` (`findAll`, `findById`, `findByEmail`, `create`, `update`, `remove`). To connect MySQL later:
-1. Install `mysql2` (and `dotenv` if using a `.env` file).
-2. Create a database connection pool in `src/data/`.
-3. Replace the body of the functions in `src/data/userData.js` with SQL queries. Your routes, middleware, and controllers stay the same.
+1. Run `sql/schema.sql` in MySQL to create the `task4_users` database and `users` table.
+2. Copy `.env.example` to `.env` and fill in your real MySQL credentials.
+3. Install `mysql2` (and `dotenv` if using `.env`).
+4. Replace the body of the functions in `src/data/userData.js` with SQL queries. Your routes, middleware, and controllers stay the same.
 
 ## GitHub Repository
 

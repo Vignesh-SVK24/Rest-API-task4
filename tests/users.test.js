@@ -171,6 +171,90 @@ describe('User CRUD API', () => {
     assert.equal(res.body.success, false);
   });
 
+  it('PATCH /api/users/:id partially updates only provided fields', async () => {
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Eve', email: 'eve@example.com', age: 26 }),
+    });
+
+    const res = await request('/api/users/1', {
+      method: 'PATCH',
+      body: JSON.stringify({ age: 27 }),
+    });
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.data.name, 'Eve');
+    assert.equal(res.body.data.email, 'eve@example.com');
+    assert.equal(res.body.data.age, 27);
+  });
+
+  it('PATCH /api/users/:id rejects empty object with 400', async () => {
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Eve', email: 'eve@example.com', age: 26 }),
+    });
+
+    const res = await request('/api/users/1', {
+      method: 'PATCH',
+      body: JSON.stringify({}),
+    });
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+  });
+
+  it('PATCH /api/users/:id rejects duplicate email owned by another user', async () => {
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'One', email: 'one@example.com', age: 20 }),
+    });
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Two', email: 'two@example.com', age: 21 }),
+    });
+
+    const res = await request('/api/users/2', {
+      method: 'PATCH',
+      body: JSON.stringify({ email: 'one@example.com' }),
+    });
+
+    assert.equal(res.status, 409);
+    assert.equal(res.body.success, false);
+  });
+
+  it('GET /api/users supports search and pagination query params', async () => {
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Alice One', email: 'alice1@example.com', age: 21 }),
+    });
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Bob Two', email: 'bob@example.com', age: 22 }),
+    });
+    await request('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Alice Three', email: 'alice3@example.com', age: 23 }),
+    });
+
+    const searchRes = await request('/api/users?search=alice');
+    assert.equal(searchRes.status, 200);
+    assert.equal(searchRes.body.count, 2);
+
+    const pageRes = await request('/api/users?page=2&limit=2');
+    assert.equal(pageRes.status, 200);
+    assert.equal(pageRes.body.count, 1);
+    assert.equal(pageRes.body.total, 3);
+    assert.equal(pageRes.body.page, 2);
+    assert.equal(pageRes.body.limit, 2);
+    assert.equal(pageRes.body.totalPages, 2);
+  });
+
+  it('GET /api/users rejects invalid pagination params with 400', async () => {
+    const res = await request('/api/users?page=0&limit=abc');
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+  });
+
   it('DELETE /api/users/:id deletes an existing user', async () => {
     await request('/api/users', {
       method: 'POST',
