@@ -1,0 +1,5 @@
+# Ignore installed packages (re-created anytime with npm install)
+node_modules
+
+# Ignore local environment variables and secrets
+.env
