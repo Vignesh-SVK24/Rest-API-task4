@@ -120,13 +120,15 @@ Controllers call `async` methods in `src/data/userData.js` (`findAll`, `findById
 2. Create a database connection pool in `src/data/`.
 3. Replace the body of the functions in `src/data/userData.js` with SQL queries. Your routes, middleware, and controllers stay the same.
 
-## Pushing to GitHub
+## GitHub Repository
 
-1. Create a new empty repository on GitHub (do **not** add a README or `.gitignore`).
-2. Run these commands in `D:\task 4 API`:
+- **Repo:** https://github.com/Vignesh-SVK24/Rest-API-task4
+
+To clone and run locally:
 
 ```powershell
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
+git clone https://github.com/Vignesh-SVK24/Rest-API-task4.git
+cd Rest-API-task4
+npm install
+npm run dev
 ```
