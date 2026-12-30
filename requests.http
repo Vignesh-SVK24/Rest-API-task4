@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:3000
+
+### 1. Health Check
+GET {{baseUrl}}/
+
+### 2. Create User
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "age": 24
+}
+
+### 3. Get All Users
+GET {{baseUrl}}/api/users
+
+### 4. Get User By ID
+GET {{baseUrl}}/api/users/1
+
+### 5. Update User (PUT)
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Alice Smith",
+  "email": "alice@example.com",
+  "age": 25
+}
+
+### 6. Partially Update User (PATCH)
+PATCH {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "age": 26
+}
+
+### 7. Search & Paginate Users
+GET {{baseUrl}}/api/users?search=alice&page=1&limit=10
+
+### 8. Delete User
+DELETE {{baseUrl}}/api/users/1

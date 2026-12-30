@@ -13,6 +13,7 @@ task-4-user-api/
 ├── .gitignore
 ├── .env.example                   # Template environment variables for MySQL
 ├── postman_collection.json        # Ready-to-import Postman requests
+├── requests.http                  # One-click requests for VS Code REST Client
 ├── README.md
 ├── .github/
 │   └── workflows/
